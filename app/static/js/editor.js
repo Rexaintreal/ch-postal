@@ -39,8 +39,8 @@ function takeOverflow() {
             }
             else range.selectNode(node);
 
-            if(range.getBoundingClientRect().bottom > limit) {
-                if (isText) range.setStart(node, node.data.lastIndexOf(" ", i) + 1);
+            if (range.getBoundingClientRect().bottom > limit) {
+                if (isText) range.setStart(node, Math.max(node.data.lastIndexOf(" ", i), node.data.lastIndexOf("\n", i)) + 1);
                 range.setEndAfter(editor.lastChild);
                 const box = document.createElement("div");
                 box.append(range.extractContents());
@@ -51,20 +51,31 @@ function takeOverflow() {
     return "";
 }
 
-editor.addEventListener("input", () => {
+editor.addEventListener("input", (event) => {
+    const emptied = ["", "<br>", "<div><br></div>"].includes(editor.innerHTML);
+    if (emptied && event.inputType?.startsWith("delete") && pages.length > 1) {
+        removePage();
+        return;
+    }
+
     preview.innerHTML = editor.innerHTML;
     pages[current] = editor.innerHTML;
-    const rest = takeOverflow();
 
-    if (rest) {
+    let rest = takeOverflow();
+    if (!rest) return;
+
+    while (rest) {
         pages[current] = editor.innerHTML;
         pages[current + 1] = rest + (pages[current + 1] || "");
         current++;
         show();
-        editor.focus();
-        getSelection().selectAllChildren(editor);
-        getSelection().collapseToEnd();
+        if (!pages[current]) break;
+        rest = takeOverflow();
+        if (!editor.textContent) { show(); break; }
     }
+    editor.focus();
+    getSelection().selectAllChildren(editor);
+    getSelection().collapseToEnd();
 });
 
 document.getElementById("add").addEventListener("click", () => {
@@ -84,6 +95,30 @@ document.getElementById("next").addEventListener("click", () => {
     if (current < pages.length - 1) {
         current++;
         show();
+    }
+});
+
+function removePage() {
+    if (pages.length === 1) {
+        pages = [""];
+    } else {
+        pages.splice(current, 1);
+        current = Math.max(current - 1, 0);
+    }
+    show();
+    editor.focus();
+}
+
+const dialog = document.getElementById("confirm-delete");
+
+document.getElementById("delete").addEventListener("click", () => {
+    dialog.returnValue = "";
+    dialog.showModal();
+});
+
+dialog.addEventListener("close", () => {
+    if (dialog.returnValue === "yes") {
+        removePage();
     }
 });
 
@@ -112,7 +147,7 @@ const paperStyle = document.getElementById("paper-style");
 
 paperStyle.addEventListener("change", () => {
     document.querySelectorAll(".sheet").forEach((sheet) => {
-        sheet.classList.remove("aged", "vintage", "lined");
+        sheet.classList.remove("aged", "vintage", "lined", "plain");
         if (paperStyle.value) {
             sheet.classList.add(paperStyle.value);
         }

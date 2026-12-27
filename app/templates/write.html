@@ -24,6 +24,7 @@
                 <option value="aged">Aged</option>
                 <option value="vintage">Vintage</option>
                 <option value="lined">Lined</option>
+                <option value="plain">Plain</option>
             </select>
             <button data-cmd="bold" title="Bold" aria-label="Bold"><i class="fa-solid fa-bold"></i></button>
             <button data-cmd="italic" title="Italic" aria-label="Italic"><i class="fa-solid fa-italic"></i></button>
@@ -37,6 +38,7 @@
             <span id="count">1 / 1</span>
             <button id="next" title="Next page"><i class="fa-solid fa-chevron-right"></i></button>
             <button id="add" title="Add page"><i class="fa-solid fa-plus"></i></button>
+            <button id="delete" title="Delete page"><i class="fa-solid fa-trash"></i></button>
         </div>
     </nav>
     <div class="desk">
@@ -47,5 +49,12 @@
         <div class="sheet paper tellsis"><div id="preview"></div></div>
         </section>
     </div>
+    <dialog id="confirm-delete">
+        <form method="dialog">
+            <p>Discard this page?</p>
+            <button value="no">Keep</button>
+            <button value="yes">Discard</button>
+        </form>
+    </dialog>
 </body>
 </html>
