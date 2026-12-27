@@ -1,0 +1,15 @@
+body {
+    background-color: #f5ecd7;
+    color: #1f2a52;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+}
+
+@font-face {
+    font-family: Tellsis;
+   src: url("/static/fonts/Tellsis-Regular.ttf");
+}
+
+.tellsis {
+    font-family: 'Tellsis';
+}
