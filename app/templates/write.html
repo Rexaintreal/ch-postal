@@ -18,17 +18,17 @@
                 <option value="typewriter">Typewriter</option>
                 <option value="handwritten">Handwritten</option>
             </select>
-            <label for="to">To</label>
-            <input type="text" name="to" id="to" aria-label="">
-            <label for="from">From</label>
-            <input type="text" name="from" id="from">
-            <textarea name="" id="textarea"></textarea>
+            <button data-cmd="bold">B</button>
+            <button data-cmd="italic">I</button>
+            <button data-cmd="underline">_</button>
+            <button data-cmd="justifyLeft">L</button>
+            <button data-cmd="justifyCenter">C</button>
+            <button data-cmd="justifyRight">R</button>
+            <div id="editor" class="sheet" contenteditable="true"></div>
         </section>
         <section>
             <div class="paper tellsis">
-                <div id="out-to"></div>
                 <div id="preview"></div>
-                <div id="out-from"></div>
             </div>
         </section>
     </div>

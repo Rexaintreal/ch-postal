@@ -1,15 +1,23 @@
-function connect(inputId, outputId) {
-    const box = document.getElementById(inputId);
-    const out = document.getElementById(outputId);
-
-    box.addEventListener("input", () => {
-        out.textContent = box.value;
+document.querySelectorAll("[data-cmd]").forEach((button) => {
+    button.addEventListener("mousedown", (event) => {
+        event.preventDefault();
+        document.execCommand(button.dataset.cmd);
     });
-}
+});
 
-connect("textarea", "preview")
-connect("to", "out-to")
-connect("from", "out-from")
+
+const editor = document.getElementById("editor");
+const preview = document.getElementById("preview");
+
+editor.addEventListener("input", () => {
+    preview.innerHTML = editor.innerHTML;
+});
+
+editor.addEventListener("paste", (event) => {
+    event.preventDefault();
+    const text = event.clipboardData.getData("text/plain");
+    document.execCommand("insertText", false, text);
+});
 
 const style = document.getElementById("style");
 const paper = document.querySelector(".paper");
