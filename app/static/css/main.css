@@ -13,3 +13,51 @@ body {
 .tellsis {
     font-family: 'Tellsis';
 }
+
+.desk {
+    display: flex;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 3rem auto;
+}
+
+.desk section:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+section {
+    flex: 1;
+}
+
+.paper {
+    text-align: left;
+    background-color: white;
+    padding: 20px;
+    box-shadow: 4px 4px 12px#1f2a52;
+    min-height: 500px;
+    background: #fffaf0;
+    font-size: 1.6rem;
+    line-height: 2;
+}
+
+textarea {
+    min-height: 250px;
+}
+
+.paper div {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#out-from {
+    text-align: right;
+}
+
+input, textarea {
+    border: black;
+    border-radius: 20px;
+    padding: 20px;
+    font: inherit;
+}

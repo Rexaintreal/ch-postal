@@ -8,7 +8,21 @@
     <title>Write your letter</title>
 </head>
 <body>
-    <textarea name="" id="textarea"></textarea>
-    <div class="tellsis" id="preview"></div>
+    <div class="desk">
+        <section>
+            <label for="to">To</label>
+            <input type="text" name="to" id="to" aria-label="">
+            <label for="from">From</label>
+            <input type="text" name="from" id="from">
+            <textarea name="" id="textarea"></textarea>
+        </section>
+        <section>
+            <div class="paper tellsis">
+                <div id="out-to"></div>
+                <div id="preview"></div>
+                <div id="out-from"></div>
+            </div>
+        </section>
+    </div>
 </body>
 </html>
