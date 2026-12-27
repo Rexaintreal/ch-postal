@@ -19,6 +19,13 @@ editor.addEventListener("paste", (event) => {
     document.execCommand("insertText", false, text);
 });
 
+editor.addEventListener("keydown", (event) => {
+    if (event.key === "Tab" ) {
+        event.preventDefault();
+        document.execCommand("insertText", false, "\t");
+    }
+});
+
 const style = document.getElementById("style");
 const paper = document.querySelector(".paper");
 
