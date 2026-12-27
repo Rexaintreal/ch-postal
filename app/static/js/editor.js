@@ -10,3 +10,10 @@ function connect(inputId, outputId) {
 connect("textarea", "preview")
 connect("to", "out-to")
 connect("from", "out-from")
+
+const style = document.getElementById("style");
+const paper = document.querySelector(".paper");
+
+style.addEventListener("change", () => {
+    paper.classList.toggle("handwriting", style.value === "handwritten");
+});
