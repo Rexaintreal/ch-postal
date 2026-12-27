@@ -14,25 +14,37 @@
 <body>
     <h1>C.H Postal Company</h1>
     <nav class="toolbar">
-        <select name="font" id="style">
-            <option value="typewriter">Typewriter</option>
-            <option value="handwritten">Handwritten</option>
-        </select>
-        <button data-cmd="bold" title="Bold" aria-label="Bold"><i class="fa-solid fa-bold"></i></button>
-        <button data-cmd="italic" title="Italic" aria-label="Italic"><i class="fa-solid fa-italic"></i></button>
-        <button data-cmd="underline" title="Underline" aria-label="Underline"><i class="fa-solid fa-underline"></i></button>
-        <button data-cmd="justifyLeft" title="Align Left" aria-label="Align Left"><i class="fa-solid fa-align-left"></i></button>
-        <button data-cmd="justifyCenter" title="Align Center" aria-label="Align Center"><i class="fa-solid fa-align-center"></i></button>
-        <button data-cmd="justifyRight" title="Align Right" aria-label="Align Right"><i class="fa-solid fa-align-right"></i></button>
+        <div class="tools">
+            <select name="font" id="style">
+                <option value="typewriter">Typewriter</option>
+                <option value="handwritten">Handwritten</option>
+            </select>
+            <select id="paper-style">
+                <option value="">Folded</option>
+                <option value="aged">Aged</option>
+                <option value="vintage">Vintage</option>
+                <option value="lined">Lined</option>
+            </select>
+            <button data-cmd="bold" title="Bold" aria-label="Bold"><i class="fa-solid fa-bold"></i></button>
+            <button data-cmd="italic" title="Italic" aria-label="Italic"><i class="fa-solid fa-italic"></i></button>
+            <button data-cmd="underline" title="Underline" aria-label="Underline"><i class="fa-solid fa-underline"></i></button>
+            <button data-cmd="justifyLeft" title="Align Left" aria-label="Align Left"><i class="fa-solid fa-align-left"></i></button>
+            <button data-cmd="justifyCenter" title="Align Center" aria-label="Align Center"><i class="fa-solid fa-align-center"></i></button>
+            <button data-cmd="justifyRight" title="Align Right" aria-label="Align Right"><i class="fa-solid fa-align-right"></i></button>
+        </div>
+        <div class="pager">
+            <button id="prev" title="Previous page"><i class="fa-solid fa-chevron-left"></i></button>
+            <span id="count">1 / 1</span>
+            <button id="next" title="Next page"><i class="fa-solid fa-chevron-right"></i></button>
+            <button id="add" title="Add page"><i class="fa-solid fa-plus"></i></button>
+        </div>
     </nav>
     <div class="desk">
         <section>
             <div id="editor" class="sheet" contenteditable="true"></div>
         </section>
         <section>
-            <div class="sheet paper tellsis">
-                <div id="preview"></div>
-            </div>
+        <div class="sheet paper tellsis"><div id="preview"></div></div>
         </section>
     </div>
 </body>
