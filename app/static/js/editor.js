@@ -22,9 +22,49 @@ function show() {
 
 show();
 
+function takeOverflow() {
+    editor.scrollTop = 0;
+    const limit = editor.getBoundingClientRect().bottom - parseFloat(getComputedStyle(editor).paddingBottom);
+    const walker = document.createTreeWalker(editor);
+    const range = document.createRange();
+    let node;
+
+    while((node = walker.nextNode())) {
+        const isText = node.nodeType === Node.TEXT_NODE;
+        if (!isText && node.nodeName !== "BR") continue;
+
+        for (let i = 0; i < (isText ? node.length : 1); i++) {
+            if (isText) {
+                range.setStart(node, i); range.setEnd(node, i + 1);
+            }
+            else range.selectNode(node);
+
+            if(range.getBoundingClientRect().bottom > limit) {
+                if (isText) range.setStart(node, node.data.lastIndexOf(" ", i) + 1);
+                range.setEndAfter(editor.lastChild);
+                const box = document.createElement("div");
+                box.append(range.extractContents());
+                return box.innerHTML;
+            }
+        }
+    }
+    return "";
+}
+
 editor.addEventListener("input", () => {
     preview.innerHTML = editor.innerHTML;
     pages[current] = editor.innerHTML;
+    const rest = takeOverflow();
+
+    if (rest) {
+        pages[current] = editor.innerHTML;
+        pages[current + 1] = rest + (pages[current + 1] || "");
+        current++;
+        show();
+        editor.focus();
+        getSelection().selectAllChildren(editor);
+        getSelection().collapseToEnd();
+    }
 });
 
 document.getElementById("add").addEventListener("click", () => {
@@ -71,8 +111,10 @@ style.addEventListener("change", () => {
 const paperStyle = document.getElementById("paper-style");
 
 paperStyle.addEventListener("change", () => {
-    paper.classList.remove("aged", "vintage", "lined");
-    if (paperStyle.value) {
-        paper.classList.add(paperStyle.value)
-    }
+    document.querySelectorAll(".sheet").forEach((sheet) => {
+        sheet.classList.remove("aged", "vintage", "lined");
+        if (paperStyle.value) {
+            sheet.classList.add(paperStyle.value);
+        }
+    });
 });
