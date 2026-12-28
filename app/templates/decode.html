@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+    <script src="/static/js/decode.js" defer></script>
+    <title>Decode a letter</title>
+</head>
+<body>
+    <h1>C.H Postal Company</h1>
+    <main class="desk decode-desk">
+        <section class="decode-panel">
+            <h2>Decode a Letter</h2>
+            <p class="decode-subtitle">
+                Upload a PDF letter to extract and read its text.
+            </p>
+            <label for="file">PDF Letter</label>
+            <input type="file" id="file" accept=".pdf">
+            <button id="decode-btn" type="button">Decode</button>
+            <p id="error" role="alert"></p>
+            <p class="privacy-note">Your file is processed in memory and is never saved or logged on the server.</p>
+        </section>
+        <section>
+            <div class="sheet paper decode-paper"><div id="letter" data-placeholder="Your decoded letter will appear here..."></div></div>
+        </section>
+    </main>
+</body>
+</html>

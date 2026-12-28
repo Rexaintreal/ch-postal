@@ -1,7 +1,8 @@
-from fastapi import FastAPI
-from fastapi import Request
+from fastapi import FastAPI, Request, UploadFile, HTTPException
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
+from io import BytesIO
+from pypdf import PdfReader
 
 app = FastAPI()
 templates = Jinja2Templates(directory="app/templates")
@@ -19,3 +20,23 @@ def about():
 @app.get("/write")
 def write(request: Request):
     return templates.TemplateResponse(request, "write.html")
+
+@app.get("/decode")
+def decode(request: Request):
+    return templates.TemplateResponse(request, "decode.html")
+
+
+@app.post("/api/decode")
+def decode_pdf(file: UploadFile):
+    data = file.file.read(2_000_001)
+    if len(data) > 2_000_000:
+        raise HTTPException(413, "File is too big")
+
+    try:
+        reader = PdfReader(BytesIO(data))
+        pages_text = [page.extract_text() or "" for page in reader.pages]
+        full_text = "\n\n".join(pages_text)
+    except Exception:
+        raise HTTPException(400, "Could not read file. Make sure it is a valid PDF.")
+
+    return {"text": full_text}
