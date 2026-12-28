@@ -78,6 +78,18 @@ editor.addEventListener("input", (event) => {
     getSelection().collapseToEnd();
 });
 
+const oldTitle = document.title;
+
+document.getElementById("pdf").addEventListener("click", () => {
+    const pdfName = document.getElementById("pdf-name").value.trim();
+    document.title = pdfName || "My Letter";
+    window.print();
+});
+
+window.addEventListener("afterprint", () => {
+    document.title = oldTitle;
+});
+
 document.getElementById("add").addEventListener("click", () => {
     pages.push("");
     current = pages.length - 1;
@@ -151,5 +163,25 @@ paperStyle.addEventListener("change", () => {
         if (paperStyle.value) {
             sheet.classList.add(paperStyle.value);
         }
+    });
+});
+
+window.addEventListener("beforeprint", () => {
+    const area = document.getElementById("print-area");
+    area.innerHTML = "";
+    const size = paper.getBoundingClientRect();
+    const fontSize = getComputedStyle(paper).fontSize;
+
+    pages.forEach((html) => {
+        const page = document.createElement("div");
+        page.className = paper.className + " print-page";
+        page.classList.remove("aged", "vintage", "lined");
+        page.classList.add("plain");
+        page.style.width = `${size.width}px`;
+        page.style.height = `${size.height}px`;
+        page.style.fontSize = fontSize;
+        page.style.zoom = 793 / size.width;
+        page.innerHTML = `<div class="print-text">${html}</div>`;
+        area.append(page);
     });
 });

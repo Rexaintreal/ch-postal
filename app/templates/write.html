@@ -34,6 +34,8 @@
             <button data-cmd="justifyRight" title="Align Right" aria-label="Align Right"><i class="fa-solid fa-align-right"></i></button>
         </div>
         <div class="pager">
+            <input type="text" id="pdf-name" placeholder="Name your letter" aria-label="PDF file name">
+            <button id="pdf"><i class="fa-solid fa-file-pdf"></i>Save PDF</button>
             <button id="prev" title="Previous page"><i class="fa-solid fa-chevron-left"></i></button>
             <span id="count">1 / 1</span>
             <button id="next" title="Next page"><i class="fa-solid fa-chevron-right"></i></button>
@@ -56,5 +58,6 @@
             <button value="yes">Discard</button>
         </form>
     </dialog>
+    <div id="print-area"></div>
 </body>
 </html>

@@ -94,6 +94,29 @@ h1 {
     margin-right: 1rem;
 }
 
+.toolbar #pdf-name {
+    width: 180px;
+    padding: 0 0.5rem;
+    height: 36px;
+    border-bottom: 1px solid var(--gold);
+}
+
+.toolbar #pdf {
+    width: auto;
+    padding: 0.1rem;
+    background: var(--gold);
+    color: var(--night);
+    font-family: inherit;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+.toolbar #pdf:hover {
+    background: var(--emerald);
+    color: var(--paper);
+}
+
 label {
     font-size: 0.85rem;
     letter-spacing: 0.1em;
@@ -212,7 +235,7 @@ option {
     text-align: right;
 }
 
-@media (max-width: 800px) {
+@media screen and (max-width: 800px) {
     body {
         height: auto;
     }
@@ -271,4 +294,42 @@ dialog button[value="yes"] {
     background: var(--night);
     color: var(--paper);
     border-color: var(--night);
+}
+
+#print-area {
+    display: none;
+}
+
+.print-text {
+    font-size: 0.9em;
+    line-height: 2.11em;
+}
+
+@page {
+    size: A4;
+    margin: 0;
+}
+
+@media print {
+    body {
+        display: block;
+        height: auto;
+        background: white;
+    }
+
+    body > :not(#print-area) {
+        display: none;
+    }
+    
+    #print-area {
+        display: block;
+    }
+    
+    .print-page {
+        box-shadow: none;
+    }
+
+    .print-page + .print-page {
+        break-before: page;
+    }
 }
