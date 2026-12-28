@@ -4,8 +4,14 @@ from fastapi.staticfiles import StaticFiles
 from io import BytesIO
 from pypdf import PdfReader
 from doll import DollRequest, write_letter
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
 
 app = FastAPI()
+limiter = Limiter(key_func=get_remote_address)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 templates = Jinja2Templates(directory="app/templates")
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
@@ -43,7 +49,8 @@ def decode_pdf(file: UploadFile):
     return {"text": full_text}
 
 @app.post("/api/doll")
-def doll(req: DollRequest):
+@limiter.limit("5/minute")
+def doll(request: Request, req: DollRequest):
     try:
         draft = write_letter(req)
     except Exception:

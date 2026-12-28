@@ -9,12 +9,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Darumadrop+One&family=Momo+Signature&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <script src="/static/js/editor.js" defer></script>
+    <script src="/static/js/doll.js" defer></script>
     <title>Write your letter</title>
 </head>
 <body>
     <h1>C.H Postal Company</h1>
     <nav class="toolbar">
         <div class="tools">
+            <button id="doll-toggle" title="Doll mode" aria-label="Toggle Doll mode">
+                <i class="fa-solid fa-feather-pointed"></i>
+            </button>
             <select name="font" id="style">
                 <option value="typewriter">Typewriter</option>
                 <option value="handwritten">Handwritten</option>
@@ -43,6 +47,12 @@
             <button id="delete" title="Delete page"><i class="fa-solid fa-trash"></i></button>
         </div>
     </nav>
+    <div id="doll-bar" hidden>
+        <input id="doll-to" maxlength="60" placeholder="Who is it for?">
+        <input id="doll-tone" maxlength="40" placeholder="Tone, e.g. warm">
+        <button id="doll-write" type="button">Write</button>
+        <span id="doll-status" role="status"></span>
+    </div>
     <div class="desk">
         <section>
             <div id="editor" class="sheet" contenteditable="true"></div>

@@ -463,3 +463,60 @@ dialog button[value="yes"] {
         min-height: 60vh;
     }
 }
+
+#doll-bar[hidden] {
+    display: none;
+}
+
+#doll-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 1rem;
+    padding: 0.5rem 0;
+}
+
+#doll-bar input {
+    width: auto;
+    min-width: 180px;
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid rgba(184, 151, 106, 0.55);
+}
+
+#doll-bar input:focus {
+    border-bottom-color: var(--gold);
+}
+
+
+#doll-write {
+    padding: 0.45rem 1.1rem;
+    background: var(--gold);
+    color: var(--night);
+    border: 1px solid var(--gold);
+    font-family: inherit;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease border-color 0.2s ease;
+}
+
+#doll-write:hover:not(:disabled) {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: var(--paper);
+}
+
+#doll-write:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#doll-status {
+    font-size: 0.95rem;
+    color: var(--gold);
+}
+

@@ -1,2 +1,5 @@
 fastapi[standard]
 pypdf
+slowapi
+openai
+python-dotenv

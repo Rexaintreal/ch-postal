@@ -1,0 +1,57 @@
+const dollToggle = document.getElementById("doll-toggle");
+const dollBar = document.getElementById("doll-bar");
+const dollTo = document.getElementById("doll-to");
+const dollTone = document.getElementById("doll-tone");
+const dollWrite = document.getElementById("doll-write");
+const dollStatus = document.getElementById("doll-status");
+
+dollToggle.addEventListener("click", () => {
+    dollBar.hidden = !dollBar.hidden;
+});
+
+dollWrite.addEventListener("click", async () => {
+    const message = editor.innerText.trim();
+    const recipient = dollTo.value.trim();
+    const tone = dollTone.value.trim() || "warm";
+
+    if (!recipient || !message) {
+        dollStatus.textContent = "Please enter who it's for and some notes on the sheet.";
+        return;
+    }
+
+    if (message.length > 1000) {
+        dollStatus.textContent = "Please keep your notes under 1000 characters.";
+        return;
+    }
+
+    dollWrite.disabled = true;
+    dollStatus.textContent = "Your Doll is writing...";
+
+    try {
+        const response = await fetch("/api/doll", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ recipient, message, tone }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            dollStatus.textContent =
+                result.detail ||
+                (response.status === 429
+                    ? "Too many requests. Please wait a minute."
+                    : "Something went wrong.");
+            return;
+        }
+
+        editor.focus();
+        getSelection().selectAllChildren(editor);
+        document.execCommand("insertText", false, result.draft);
+        dollStatus.textContent = "";
+    } catch {
+        dollStatus.textContent = "Could not reach the server.";
+    } finally {
+        dollWrite.disabled = false;
+    }
+});
