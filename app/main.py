@@ -3,6 +3,7 @@ from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from io import BytesIO
 from pypdf import PdfReader
+from doll import DollRequest, write_letter
 
 app = FastAPI()
 templates = Jinja2Templates(directory="app/templates")
@@ -40,3 +41,12 @@ def decode_pdf(file: UploadFile):
         raise HTTPException(400, "Could not read file. Make sure it is a valid PDF.")
 
     return {"text": full_text}
+
+@app.post("/api/doll")
+def doll(req: DollRequest):
+    try:
+        draft = write_letter(req)
+    except Exception:
+        raise HTTPException(502, "Could not reach the letter-writing service.")
+
+    return {"draft": draft}
