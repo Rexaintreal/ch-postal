@@ -3,3 +3,5 @@ pypdf
 slowapi
 openai
 python-dotenv
+uvicorn
+jinja2
