@@ -306,6 +306,41 @@ dialog button[value="yes"] {
     line-height: 2.11em;
 }
 
+.about {
+    width: 100%;
+    max-width: 65ch;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+.about h2 {
+    font-weight: 400;
+    color: var(--gold);
+}
+
+.about a {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(184, 151, 106, 0.45);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.about a:hover {
+    color: var(--paper);
+    border-block-color: var(--gold);
+}
+
+.socials {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+}
+
 @page {
     size: A4;
     margin: 0;
@@ -389,6 +424,7 @@ dialog button[value="yes"] {
     text-decoration: none;
     font-family: inherit;
     font-size: 1.05rem;
+    color: var(--night);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;

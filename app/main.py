@@ -21,8 +21,8 @@ def home(request: Request):
     return templates.TemplateResponse(request, "home.html")
 
 @app.get("/about")
-def about():
-    return {"about": "Fan Website based on Violet Evergarden"}
+def about(request: Request):
+    return templates.TemplateResponse(request, "about.html")
 
 @app.get("/write")
 def write(request: Request):
