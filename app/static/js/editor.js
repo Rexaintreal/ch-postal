@@ -14,6 +14,29 @@ let pages = [""];
 let current = 0;
 const count = document.getElementById("count");
 
+const qrToggle = document.getElementById("qr-toggle");
+
+function updateQrSpace() {
+    document.querySelectorAll(".desk .sheet").forEach((sheet) => {
+        sheet.classList.toggle("has-qr", qrToggle.checked && current === 0);
+    });
+}
+
+
+function makeLink() {
+    const html = pages.join("<br>")
+        .replace(/<div><br><\/div>/g, "<br>")
+        .replace(/<br>|<div[^>]*>/g, "\n");
+        const text = new DOMParser().parseFromString(html, "text/html").body.textContent;
+        const bytes = new TextEncoder().encode(text);
+    return `${location.origin}/decode#${btoa(String.fromCharCode(...bytes))}`;
+}
+
+qrToggle.addEventListener("change", () => {
+    current = 0;
+    show();
+    editor.dispatchEvent(new Event("input"));
+});
 
 function toTellsis(html) {
     const box = document.createElement("div");
@@ -42,6 +65,7 @@ function show() {
     preview.innerHTML = toTellsis(pages[current]);
     count.textContent = `${current + 1} / ${pages.length}`;
     savePages();
+    updateQrSpace();
 }
 
 try {
@@ -113,6 +137,10 @@ editor.addEventListener("input", (event) => {
 const oldTitle = document.title;
 
 document.getElementById("pdf").addEventListener("click", () => {
+    if (qrToggle.checked && makeLink().length > 600) {
+        alert("This letter is too long for a QR code. Shorten it or untick QR.");
+        return;
+    }
     const pdfName = document.getElementById("pdf-name").value.trim();
     document.title = pdfName || "My Letter";
     window.print();
@@ -204,7 +232,7 @@ window.addEventListener("beforeprint", () => {
     const size = paper.getBoundingClientRect();
     const fontSize = getComputedStyle(paper).fontSize;
 
-    pages.forEach((html) => {
+    pages.forEach((html, index) => {
         const page = document.createElement("div");
         page.className = paper.className + " print-page";
         page.classList.remove("aged", "vintage", "lined");
@@ -214,6 +242,15 @@ window.addEventListener("beforeprint", () => {
         page.style.fontSize = fontSize;
         page.style.zoom = 793 / size.width;
         page.innerHTML = `<div class="print-text">${toTellsis(html)}</div>`;
+        page.classList.remove("has-qr");
+        const link = makeLink();
+        if (qrToggle.checked && index === 0 && link.length <= 600) {
+            const qr = qrcode(0, "M");
+            qr.addData(link);
+            qr.make();
+            page.insertAdjacentHTML("afterbegin",
+                `<div class="qr-box">${qr.createSvgTag({ scalable: true })}</div>`);
+        }
         area.append(page);
     });
 });

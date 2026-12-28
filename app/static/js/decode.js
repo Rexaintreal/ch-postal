@@ -29,3 +29,13 @@ decodeBtn.addEventListener("click", async () => {
         errorEl.textContent = "Could not reach the server.";
     }
 });
+
+
+if (location.hash) {
+    try {
+        const bytes = Uint8Array.from(atob(location.hash.slice(1)), (c) => c.charCodeAt(0));
+        letterDiv.textContent = new TextDecoder().decode(bytes);
+    } catch {
+        errorEl.textContent = "This letter link is broken.";
+    }
+}

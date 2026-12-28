@@ -333,6 +333,27 @@ dialog button[value="yes"] {
     }
 }
 
+.sheet.has-qr::before, .qr-box {
+    content: "";
+    float: right;
+    width: 24%;
+    aspect-ratio: 1;
+    margin: 0 0 0.5rem 1rem;
+}
+
+.qr-box svg {
+    width: 100%;
+    height: 100%;
+}
+
+.toolbar #qr-toggle {
+    width: auto;
+}
+
+.pager label {
+    margin: 0 0.5rem;
+}
+
 @page {
     size: A4;
     margin: 0;
