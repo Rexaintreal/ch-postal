@@ -126,7 +126,7 @@ label {
     margin-bottom: -0.4rem;
 }
 
-input, textarea, select {
+input, select {
     background: transparent;
     color: var(--paper);
     border: none;
@@ -141,7 +141,9 @@ input, textarea, select {
     transition: border-color 0.2s ease;
 }
 
-input:focus, textarea:focus, select:focus {
+
+
+input:focus, select:focus {
     border-bottom-color: var(--gold);
 }
 
@@ -150,19 +152,6 @@ select {
     padding-bottom: 0.5rem;
 }
 
-textarea {
-    flex: 1;
-    resize: none;
-    margin-top: 0.5rem;
-    padding: 1rem;
-    border: 1px solid rgba(184, 151, 106, 0.35);
-    background: rgba(255, 255, 255, 0.02);
-    line-height: 1.6;
-}
-
-textarea:focus {
-    border-color: var(--gold);
-}
 
 option {
     background: var(--night);
@@ -226,14 +215,6 @@ option {
     overflow-wrap: anywhere;
 }
 
-#out-to {
-    margin-bottom: 0.75rem;
-}
-
-#out-from {
-    margin-top: 1.25rem;
-    text-align: right;
-}
 
 @media screen and (max-width: 800px) {
     body {
@@ -339,6 +320,17 @@ dialog button[value="yes"] {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem 1.25rem;
+}
+
+.toolbar, .tools, .pager, #doll-bar {
+    flex-wrap: wrap;
+}
+
+@media screen and (max-width: 800px) {
+    .toolbar {
+        justify-content: center;
+        padding: 0 1rem;
+    }
 }
 
 @page {
@@ -658,6 +650,11 @@ dialog button[value="yes"] {
 #doll-status {
     font-size: 0.95rem;
     color: var(--gold);
+}
+
+.doll-hint {
+    font-size: 0.9rem;
+    opacity: 0.7;
 }
 
 #doll-loader {

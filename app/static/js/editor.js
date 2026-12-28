@@ -29,10 +29,26 @@ function toTellsis(html) {
     return box.innerHTML;
 }
 
+function savePages() {
+    try {
+        localStorage.setItem("pages", JSON.stringify(pages));
+    } catch {
+        // storage full or blocked we keep working without saving :3
+    }
+}
+
 function show() {
     editor.innerHTML = pages[current];
     preview.innerHTML = toTellsis(pages[current]);
     count.textContent = `${current + 1} / ${pages.length}`;
+    savePages();
+}
+
+try {
+    const saved = JSON.parse(localStorage.getItem("pages"));
+    if (Array.isArray(saved) && saved.length) pages = saved;
+} catch {
+    // unreadable save so we start with a blank page instead...
 }
 
 show();
@@ -75,6 +91,7 @@ editor.addEventListener("input", (event) => {
 
     preview.innerHTML = toTellsis(editor.innerHTML);
     pages[current] = editor.innerHTML;
+    savePages();
 
     let rest = takeOverflow();
     if (!rest) return;
@@ -200,3 +217,6 @@ window.addEventListener("beforeprint", () => {
         area.append(page);
     });
 });
+
+
+editor.addEventListener("drop", (event) => event.preventDefault());
