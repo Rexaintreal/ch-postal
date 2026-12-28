@@ -18,7 +18,28 @@ body {
     background-color: var(--night);
     color: var(--paper);
     font-family: 'Cormorant Garamond';
+    position: relative;
 }
+
+body:not(.home-page)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(22, 33, 62, 0.72), rgba(22, 33, 62, 0.72)),
+        url("https://media.giphy.com/media/9FW5Sd0yNi7Fqa686b/giphy.gif") center / cover no-repeat;
+    z-index: -2;
+    pointer-events: none;
+}
+
+html, body {
+    cursor: url("/static/assets/brochResized.png") 16 24, auto;
+}
+
+a, button, select, input[type="checkbox"], .file-btn {
+    cursor: url("/static/assets/brochResized.png") 16 24, pointer;
+}
+
 
 h1 {
     margin: 1rem 0 0.75rem;
@@ -463,7 +484,51 @@ dialog button[value="yes"] {
     border-bottom-color: var(--gold);
 }
 
+.home-page {
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+}
+
+
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 33, 62, 0.58);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.home-page .site-nav,
+.home-page h1,
+.home-page .hero {
+    position: relative;
+    z-index: 1;
+}
+
+.home-page h1, 
+.home-page .hero-tagline,
+.home-page .hero-script {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65) ;
+}
+
 @media print {
+
+    @media print {
+        body::before {
+            display: none;
+        }
+    }
+    
     body {
         display: block;
         height: auto;
