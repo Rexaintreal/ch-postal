@@ -4,6 +4,12 @@ C.H Postal Company is a Violet Evergarden themed web app for writing letters and
 
 <p align="center"> <img src="app/static/assets/page.png" alt="C.H Postal Company Preview" width="800"/> </p>
 
+
+## Live Link
+
+The project is hosted at: https://ch-postal.onrender.com/ and using uptimerobot its up 24/7!!! yayay!
+
+
 ## Features (cool stuff :3)
 
 - **Live Tellsis preview** with typewriter and handwriting font styles
