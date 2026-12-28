@@ -14,9 +14,24 @@ let pages = [""];
 let current = 0;
 const count = document.getElementById("count");
 
+
+function toTellsis(html) {
+    const box = document.createElement("div");
+    box.innerHTML = html;
+    const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+        node.data = node.data
+            .replace(/['"“”]/g, "’")
+            .replace(/[:;]/g, ",")
+            .replace(/[—–]/g, "-");
+    }
+    return box.innerHTML;
+}
+
 function show() {
     editor.innerHTML = pages[current];
-    preview.innerHTML = pages[current];
+    preview.innerHTML = toTellsis(pages[current]);
     count.textContent = `${current + 1} / ${pages.length}`;
 }
 
@@ -58,7 +73,7 @@ editor.addEventListener("input", (event) => {
         return;
     }
 
-    preview.innerHTML = editor.innerHTML;
+    preview.innerHTML = toTellsis(editor.innerHTML);
     pages[current] = editor.innerHTML;
 
     let rest = takeOverflow();
@@ -181,7 +196,7 @@ window.addEventListener("beforeprint", () => {
         page.style.height = `${size.height}px`;
         page.style.fontSize = fontSize;
         page.style.zoom = 793 / size.width;
-        page.innerHTML = `<div class="print-text">${html}</div>`;
+        page.innerHTML = `<div class="print-text">${toTellsis(html)}</div>`;
         area.append(page);
     });
 });
