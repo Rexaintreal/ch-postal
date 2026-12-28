@@ -521,6 +521,24 @@ dialog button[value="yes"] {
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65) ;
 }
 
+.music-btn {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid rgba(184, 151, 106, 0.55);
+    padding: 0.2rem 0.65rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.music-btn:hover {
+    color: var(--paper);
+    border-color: var(--gold);
+    background: rgba(184, 151, 106, 0.15);
+}
+
 @media print {
 
     @media print {
@@ -528,7 +546,7 @@ dialog button[value="yes"] {
             display: none;
         }
     }
-    
+
     body {
         display: block;
         height: auto;
