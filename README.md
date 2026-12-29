@@ -4,21 +4,17 @@ C.H Postal Company is a Violet Evergarden themed web app for writing letters and
 
 <p align="center"> <img src="app/static/assets/page.png" alt="C.H Postal Company Preview" width="800"/> </p>
 
-
-
 ## Live Links
 
 - **Vercel:** https://ch-postal.vercel.app/
-- **Render:** https://ch-postal.onrender.com/ (kept awake 24/7 with UptimeRobot yaya!) 
-
-
+- **Render:** https://ch-postal.onrender.com/ (kept awake 24/7 with UptimeRobot yaya!)
 
 ## Features (cool stuff :3)
 
 - **Live Tellsis preview** with typewriter and handwriting font styles
 - **Multi-page A4 editor** with automatic overflow, pagination, and paper themes (Folded, Aged, Vintage, Lined, Plain)
 - **PDF export and decoding** using browser print and in-memory `pypdf` extraction
-- **Doll mode** backed by Hack Club AI to draft letters from short notes, with optional sender name and rate limiting (`5/minute`)
+- **Doll mode** using Hack Club AI to draft letters from short notes, with optional sender name and rate limiting (`5/minute`)
 - **Optional QR code** encoding a shareable `/decode` link on the first page of printed letters
 - **Browser draft saving** via `localStorage` so navigating between pages keeps your letter
 
@@ -31,20 +27,27 @@ C.H Postal Company is a Violet Evergarden themed web app for writing letters and
 
 ## Running it locally
 
-Install the dependencies:
+1. Clone the repo:
+
+```bash
+git clone https://github.com/Rexaintreal/ch-postal.git
+cd ch-postal
+```
+
+2. Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Create a `.env` file with your Hack Club AI key and model:
+3. Create a `.env` file with your Hack Club AI key and model:
 
 ```env
 AI_KEY=your_api_key
 AI_MODEL=your_model_name
 ```
 
-Start the app:
+4. Start the app:
 
 ```bash
 fastapi dev app/main.py
@@ -57,6 +60,18 @@ To test QR codes from a phone on the same Wi-Fi, run:
 ```bash
 fastapi dev app/main.py --host 0.0.0.0
 ```
+
+## How it works (the behind the scenes stuff :o)
+
+The editor converts whatever you type into the Tellsis script font while keeping the real text around so you can export a clean A4 PDF and still decode it later! The trickiest part was getting the multi-page overflow and pagination to actually behave like real paper (pushing text to the next page when one fills up and squeezing an optional QR code onto page 1 so you can scan it straight into `/decode`).
+
+On the backend, FastAPI serves all the pages, uses `pypdf` in memory to pull text back out of uploaded PDFs, and sends *Doll* ghostwriting requests to Hack Club AI with a `5/minute` rate limit via SlowAPI so nobody spams it.
+
+## AI use
+
+- **Background music (`music.js`):** Used AI to help write the logic for playing the music, saving where it left off in `localStorage`, and keeping it going smoothly when you switch pages 
+- **Color palette:** Used AI to help pick out the Violet Evergarden color palette for the theme 
+- Everything else (the layout, FastAPI routes, Tellsis editor/pagination logic, PDF export/decoding, and QR codes) is mine!
 
 ## Project structure (made using tree /f)
 
